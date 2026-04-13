@@ -34,13 +34,6 @@ Arquitectura hexagonal, stack tecnológico, decisiones de diseño, diagramas de 
 
 ---
 
-## Archivos de Ayuda y Navegación
-
-- **[README - Estructura de la Wiki](./README-ESTRUCTURA)** - Guía completa de la estructura y contenidos
-- **[Mapa de Referencias](./MAPA-DE-REFERENCIAS)** - Interconexiones entre módulos y conceptos
-
----
-
 ## Archivos Relacionados
 
 - **[Entrega Sprint 1](./Entrega%20Sprint%201%20-%20A%26D2%20-%20V2026-1)** - Documento original completo
