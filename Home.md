@@ -1,4 +1,4 @@
-Welcome to the code-factory-2026-backend wiki! 🚀
+Welcome to the code-factory-2026-backend wiki!
 
 ## Documento de Análisis y Diseño del Sistema
 
@@ -34,21 +34,21 @@ Arquitectura hexagonal, stack tecnológico, decisiones de diseño, diagramas de 
 
 ---
 
-## 📚 Archivos de Ayuda y Navegación
+## Archivos de Ayuda y Navegación
 
 - **[README - Estructura de la Wiki](./README-ESTRUCTURA)** - Guía completa de la estructura y contenidos
 - **[Mapa de Referencias](./MAPA-DE-REFERENCIAS)** - Interconexiones entre módulos y conceptos
 
 ---
 
-## 📁 Archivos Relacionados
+## Archivos Relacionados
 
 - **[Entrega Sprint 1](./Entrega%20Sprint%201%20-%20A%26D2%20-%20V2026-1)** - Documento original completo
 - **[PGLI - Plataforma de Gestión de Liquidez Individual](./PGLI--(-Plataforma-de-Gestión-de-Liquidez-Individual))** - Información general del proyecto
 
 ---
 
-## 👥 Equipo de Trabajo
+## Equipo de Trabajo
 
 **EBP09**
 - María Camila Cabarcas Berrío (1000899809)
