@@ -933,10 +933,10 @@ Ortegón, E.; Pacheco, J.F.; Prieto, A. (2005). Metodología del marco lógico.
 
 [image16]: media/image_16.png
 
-[image17]: media/image_17.png
+[image17]: media/image_17.jpg
 
 [image18]: media/image_18.png
 
-[image19]: media/image_19.jpg
+[image19]: media/image_19.png
 
-[image20]: media/image_20.jpg
+[image20]: media/image_20.png
