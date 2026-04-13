@@ -1,67 +1,68 @@
 # Contexto y Objetivos
 
-## [cite_start]Propósito del Proyecto [cite: 46]
-[cite_start]El proyecto surge ante la problemática generalizada de la mala gestión de las finanzas personales, especialmente en personas con ingresos variables o con poca educación financiera. [cite: 47]
+## Propósito del Proyecto
+El proyecto surge ante la problemática generalizada de la mala gestión de las finanzas personales, especialmente en personas con ingresos variables o con poca educación financiera.
 
-[cite_start]Se busca resolver: [cite: 48]
-* [cite_start]La falta de control sobre ingresos y gastos. [cite: 49]
-* [cite_start]La ausencia de planificación financiera. [cite: 50]
-* [cite_start]El desconocimiento del estado económico personal. [cite: 51]
-* [cite_start]El uso impulsivo del dinero. [cite: 52]
+Se busca resolver:
+* La falta de control sobre ingresos y gastos.
+* La ausencia de planificación financiera.
+* El desconocimiento del estado económico personal.
+* El uso impulsivo del dinero.
 
-[cite_start]La solución consiste en una aplicación que no solo registre información, sino que analice y prevenga problemas financieros. [cite: 53]
+La solución consiste en una aplicación que no solo registre información, sino que analice y prevenga problemas financieros.
 
-## [cite_start]Usuarios e Interesados [cite: 54]
+## Usuarios e Interesados
 
-[cite_start]**Perfil** [cite: 55]
-* [cite_start]Estudiantes. [cite: 56]
-* [cite_start]Jóvenes adultos. [cite: 57]
-* [cite_start]Personas con ingresos variables. [cite: 58]
-* [cite_start]Usuarios sin formación financiera. [cite: 59]
+**Perfil**
+* Estudiantes.
+* Jóvenes adultos.
+* Personas con ingresos variables.
+* Usuarios sin formación financiera.
 
-[cite_start]**Necesidades** [cite: 60]
-* [cite_start]Saber cuánto dinero tienen disponible. [cite: 61]
-* [cite_start]Controlar sus gastos. [cite: 62]
-* [cite_start]Organizar sus finanzas. [cite: 63]
-* [cite_start]Recibir orientación financiera. [cite: 64]
+**Necesidades**
+* Saber cuánto dinero tienen disponible.
+* Controlar sus gastos.
+* Organizar sus finanzas.
+* Recibir orientación financiera.
 
-[cite_start]**Obstáculos** [cite: 65]
-* [cite_start]Baja educación financiera. [cite: 66]
-* [cite_start]Falta de disciplina económica. [cite: 67]
-* [cite_start]Herramientas complejas o poco intuitivas. [cite: 68]
-* [cite_start]Ausencia de seguimiento de gastos. [cite: 69]
+**Obstáculos**
+* Baja educación financiera.
+* Falta de disciplina económica.
+* Herramientas complejas o poco intuitivas.
+* Ausencia de seguimiento de gastos.
 
-## [cite_start]Objetivos del Sistema y Alcance del Módulo [cite: 70]
+## Objetivos del Sistema y Alcance del Módulo
 
-[cite_start]**Objetivo General** [cite: 71]
-[cite_start]Desarrollar una aplicación que permita registrar, analizar y controlar la información financiera personal. [cite: 72]
+**Objetivo General**
+Desarrollar una aplicación que permita registrar, analizar y controlar la información financiera personal.
 
-[cite_start]**Objetivos Específicos** [cite: 73]
-* [cite_start]Registrar ingresos y gastos. [cite: 74]
-* [cite_start]Clasificar transacciones. [cite: 75]
-* [cite_start]Calcular balances automáticamente. [cite: 76]
-* [cite_start]Generar reportes y visualizaciones. [cite: 77]
-* [cite_start]Crear presupuestos. [cite: 78]
-* [cite_start]Implementar alertas. [cite: 79]
-* [cite_start]Generar recomendaciones. [cite: 80]
+**Objetivos Específicos**
+* Registrar ingresos y gastos.
+* Clasificar transacciones.
+* Calcular balances automáticamente.
+* Generar reportes y visualizaciones.
+* Crear presupuestos.
+* Implementar alertas.
+* Generar recomendaciones.
 
-[cite_start]**Alcance** [cite: 81]
-[cite_start]El sistema incluye: [cite: 82]
-* [cite_start]Gestión de datos financieros. [cite: 83]
-* [cite_start]Análisis de hábitos de consumo. [cite: 84]
-* [cite_start]Control preventivo mediante alertas. [cite: 85]
+**Alcance**
 
-[cite_start]Está limitado a: [cite: 86]
-* [cite_start]Usuarios individuales. [cite: 87]
-* [cite_start]Funcionalidades básicas de un MVP. [cite: 88]
+El sistema incluye:
+* Gestión de datos financieros.
+* Análisis de hábitos de consumo.
+* Control preventivo mediante alertas.
 
-## [cite_start]Visión del Producto [cite: 89]
-[cite_start]Se proyecta una aplicación: [cite: 90]
-* [cite_start]Intuitiva y fácil de usar. [cite: 91]
-* [cite_start]Capaz de interpretar datos financieros automáticamente. [cite: 92]
-* [cite_start]Que actúe como un asistente financiero personal. [cite: 93]
+Está limitado a:
+* Usuarios individuales.
+* Funcionalidades básicas de un MVP.
 
-[cite_start]El resultado final esperado es una herramienta que: [cite: 94]
-* [cite_start]Ayude al usuario a tomar decisiones informadas. [cite: 95]
-* [cite_start]Prevenga problemas económicos. [cite: 96]
-* [cite_start]Mejore su estabilidad financiera. [cite: 97]
+## Visión del Producto
+Se proyecta una aplicación:
+* Intuitiva y fácil de usar.
+* Capaz de interpretar datos financieros automáticamente.
+* Que actúe como un asistente financiero personal.
+
+El resultado final esperado es una herramienta que:
+* Ayude al usuario a tomar decisiones informadas.
+* Prevenga problemas económicos.
+* Mejore su estabilidad financiera.
