@@ -496,7 +496,9 @@ De esta forma, se logra transformar el sistema financiero personal del usuario d
 
 |  |
 | :---- |
-|                   ***Image.1**.  El diagrama MER muestra la estructura de la base de datos del sistema, incluyendo entidades,                     atributos y relaciones necesarias para gestionar la información financiera de los usuarios.* |
+|                   
+  ![][image2]  
+***Image.2**.  El diagrama MER muestra la estructura de la base de datos del sistema, incluyendo entidades,                     atributos y relaciones necesarias para gestionar la información financiera de los usuarios.* |
 
    
 
@@ -505,8 +507,8 @@ De esta forma, se logra transformar el sistema financiero personal del usuario d
 
 3. ## **Diagramas de Casos de Uso**
 
-	![][image2]  
-***Imag.2**. Los diagramas representan las principales interacciones del usuario con el sistema, incluyendo autenticación,*  
+	![][image3]  
+***Imag.3**. Los diagramas representan las principales interacciones del usuario con el sistema, incluyendo autenticación,*  
 registro de transacciones y consulta del historial financiero.
 
 4. ## **Diagrama de Procesos**
@@ -515,39 +517,39 @@ A cada historia de usuario se le implementó su diagrama de procesos, hay alguno
 
 1. Crear cuenta
 
-   ![][image3]
+   ![][image4]
 
-***Imag.3**. El diagrama muestra el proceso de inicio de sesión del usuario, incluyendo la validación de credenciales y las posibles respuestas del sistema en caso de éxito o error.*
+***Imag.4**. El diagrama muestra el proceso de inicio de sesión del usuario, incluyendo la validación de credenciales y las posibles respuestas del sistema en caso de éxito o error.*
 
 1.1. Registrarse  
-![][image4]
+![][image5]
 
-***Image.4.** El diagrama muestra el proceso de registro de usuario, incluyendo el ingreso de datos, su validación y la confirmación o notificación de error por parte del sistema.*
+***Image.5.** El diagrama muestra el proceso de registro de usuario, incluyendo el ingreso de datos, su validación y la confirmación o notificación de error por parte del sistema.*
 
 2. Registrar transacción de gasto
 
-![][image5]  
-***Image.5.** El diagrama muestra el proceso de registro de gastos, incluyendo el ingreso de los datos, su validación y la confirmación o notificación de error por parte del sistema.*
+![][image6]  
+***Image.6.** El diagrama muestra el proceso de registro de gastos, incluyendo el ingreso de los datos, su validación y la confirmación o notificación de error por parte del sistema.*
 
 2.1. Asignar categoría a una transacción
 
-![][image6]  
-***Image.6**. El diagrama muestra el proceso de asignación de categoría a una transacción, incluyendo la selección de la categoría y la actualización de la información por parte del sistema.*
+![][image7]  
+***Image.7**. El diagrama muestra el proceso de asignación de categoría a una transacción, incluyendo la selección de la categoría y la actualización de la información por parte del sistema.*
 
 3. Registrar transacción de ingreso
 
-![][image7]  
-***Image.7.** El diagrama muestra el proceso de registro de ingresos, incluyendo el ingreso de los datos, su validación y la confirmación o notificación de error por parte del sistema.*
+![][image8]  
+***Image.8.** El diagrama muestra el proceso de registro de ingresos, incluyendo el ingreso de los datos, su validación y la confirmación o notificación de error por parte del sistema.*
 
 3.1. Asignar categoría a una transacción
 
-*![][image8]*  
-***Image.8.** El flujo inicia cuando el usuario abre la lista de categorías, luego el sistema carga las categorías disponibles. Después, el usuario selecciona la categoría más adecuada, y el proceso finaliza.*
+*![][image9]*  
+***Image.9.** El flujo inicia cuando el usuario abre la lista de categorías, luego el sistema carga las categorías disponibles. Después, el usuario selecciona la categoría más adecuada, y el proceso finaliza.*
 
 4. Ver historial de transacciones
 
-![][image9]  
-***Image.9.** El proceso inicia cuando el sistema carga todas las transacciones. Luego, el usuario visualiza todas las transacciones y decide el tipo de transacción a filtrar. Finalmente, el sistema muestra las transacciones filtradas y el proceso termina.*
+![][image10]  
+***Image.10.** El proceso inicia cuando el sistema carga todas las transacciones. Luego, el usuario visualiza todas las transacciones y decide el tipo de transacción a filtrar. Finalmente, el sistema muestra las transacciones filtradas y el proceso termina.*
 
 Link de BPMN (Word): [https://docs.google.com/document/d/1orwHoAggYt9\_KA44YmrRZbshIrK3uyk-YLl7QSAOz-g/edit?usp=sharing](https://docs.google.com/document/d/1orwHoAggYt9_KA44YmrRZbshIrK3uyk-YLl7QSAOz-g/edit?usp=sharing) 
 
@@ -685,54 +687,54 @@ Descripción: Como usuario registrado, una vez iniciada la sesión quiero ver el
 
   Dado que el usuario está autenticado y accede desde un dispositivo móvil, cuando registra un gasto, entonces el sistema debe permitir la interacción de los campos de forma adecuada para pantallas táctiles.
 
-![][image10]  
-***Image.10**. Es un User Story Map donde se organizan las funcionalidades del sistema: arriba están las épicas, debajo los features que las componen, y más abajo las historias de usuario, agrupadas por releases para planificar las entregas.*
+![][image11]  
+***Image.11**. Es un User Story Map donde se organizan las funcionalidades del sistema: arriba están las épicas, debajo los features que las componen, y más abajo las historias de usuario, agrupadas por releases para planificar las entregas.*
 
 **Link de acceso al diagrama:** [USER STORY MAPPING PGLI](https://miro.com/app/board/uXjVGxgZfik=/?share_link_id=772810991770)
 
 2. ## **Mockups y Diseño Gráfico aplicando UI/UX**
 
-   ![][image11]
-
-   ***Image.11**. formulario de registro, donde el usuario ingresa sus datos (nombre, apellido, correo y contraseña) para crear una cuenta.*
-
-   
-
-   
-
    ![][image12]
 
-   ***Image.12.** Categorías disponibles, donde el usuario puede ver y buscar categorías como alimentación, transporte, salud, entretenimiento y otros para organizar sus finanzas.*
+   ***Image.12**. formulario de registro, donde el usuario ingresa sus datos (nombre, apellido, correo y contraseña) para crear una cuenta.*
+
+   
+
+   
 
    ![][image13]
 
-   ***Image.13.** Formulario para registrar un nuevo ingreso, donde se ingresan el monto, la categoría y la fecha, permitiendo guardar o cancelar la operación de forma rápida y sencilla*.
+   ***Image.13.** Categorías disponibles, donde el usuario puede ver y buscar categorías como alimentación, transporte, salud, entretenimiento y otros para organizar sus finanzas.*
 
    ![][image14]
 
-   
-
-   ***Image.14.** Formulario para registrar un nuevo gasto, donde se selecciona la categoría, se ingresa el monto y la fecha, permitiendo guardar o cancelar la operación con validaciones básicas.*
-
-   
-
-   
-
-   
-
-   
+   ***Image.14.** Formulario para registrar un nuevo ingreso, donde se ingresan el monto, la categoría y la fecha, permitiendo guardar o cancelar la operación de forma rápida y sencilla*.
 
    ![][image15]
 
-   ***Image.15.** Sección que muestra el historial de ingresos y gastos registrados, con opciones de búsqueda y filtrado por tipo de transacción, indicando cuando no hay datos disponibles.*
+   
+
+   ***Image.15.** Formulario para registrar un nuevo gasto, donde se selecciona la categoría, se ingresa el monto y la fecha, permitiendo guardar o cancelar la operación con validaciones básicas.*
+
+   
+
+   
+
+   
+
+   
+
+   ![][image16]
+
+   ***Image.16.** Sección que muestra el historial de ingresos y gastos registrados, con opciones de búsqueda y filtrado por tipo de transacción, indicando cuando no hay datos disponibles.*
 
 4. # **Diseño Técnico y Arquitectura**
 
 1. ## **Arquitectura del Sistema**
 
-   *![][image16]*
+   *![][image17]*
 
-   ***Image.16.** Representación de la arquitectura de despliegue de la aplicación de finanzas personales, mostrando la interacción entre el frontend, backend y base de datos en distintos entornos.*
+   ***Image.17.** Representación de la arquitectura de despliegue de la aplicación de finanzas personales, mostrando la interacción entre el frontend, backend y base de datos en distintos entornos.*
 
    
 
@@ -754,9 +756,9 @@ Descripción: Como usuario registrado, una vez iniciada la sesión quiero ver el
     
 * **Capa de Infraestructura (Adaptadores):** Constituye el borde del sistema. Aquí residen los Adaptadores, los cuales traducen los requerimientos del mundo exterior (HTTP/REST, JPA/SQL) al lenguaje del dominio. Esta separación permite que la infraestructura sea intercambiable sin afectar al núcleo.
 
-  *![][image17]*
+  *![][image18]*
 
-  ***Image.17.** Ilustración del diseño arquitectónico basado en capas, donde se separan dominio, aplicación e infraestructura, destacando la organización y responsabilidades de cada nivel.*
+  ***Image.18.** Ilustración del diseño arquitectónico basado en capas, donde se separan dominio, aplicación e infraestructura, destacando la organización y responsabilidades de cada nivel.*
 
 
   
@@ -869,11 +871,9 @@ La arquitectura elegida trasciende la mera organización de archivos; es una dec
 
 2. ## **Diseño Estático \- Diagrama de Clases**
 
-   ![][image18]
+   ![][image19]
 
-   ***Image.17.** Diagrama de clases que representa la estructura estática del sistema, mostrando las entidades principales (Usuario, Categoría y Transacción), sus atributos, métodos y las relaciones entre ellas, incluyendo la clasificación de categorías mediante un tipo enumerado.*
-
-   
+   ***Image.19.** Diagrama de clases que representa la estructura estática del sistema, mostrando las entidades principales (Usuario, Categoría y Transacción), sus atributos, métodos y las relaciones entre ellas, incluyendo la clasificación de categorías mediante un tipo enumerado.*
 
    
 
@@ -881,9 +881,11 @@ La arquitectura elegida trasciende la mera organización de archivos; es una dec
 
    
 
-   *![][image19]*
+   
 
-   ***Image.18.** Diagrama de arquitectura basado en el patrón hexagonal (puertos y adaptadores), donde el núcleo de la aplicación (dominio y casos de uso) se mantiene aislado de los detalles externos. El sistema interactúa con el exterior a través de puertos (interfaces) y adaptadores (implementaciones concretas), permitiendo un bajo acoplamiento, mayor mantenibilidad y facilidad para cambiar tecnologías sin afectar la lógica de negocio.* 
+   *![][image20]*
+
+   ***Image.20.** Diagrama de arquitectura basado en el patrón hexagonal (puertos y adaptadores).* 
 
    
 
@@ -899,40 +901,42 @@ Vester, F. (2008). Sensitivity Model Prof. Vester®.
 
 Ortegón, E.; Pacheco, J.F.; Prieto, A. (2005). Metodología del marco lógico.
 
-[image1]: media/image1.png
+[image1]: media/image_1.png
 
-[image2]: media/image2.png
+[image2]: media/image_2.png
 
-[image3]: media/image3.png
+[image3]: media/image_3.png
 
-[image4]: media/image4.png
+[image4]: media/image_4.png
 
-[image5]: media/image5.png
+[image5]: media/image_5.png
 
-[image6]: media/image6.png
+[image6]: media/image_6.png
 
-[image7]: media/image7.png
+[image7]: media/image_7.png
 
-[image8]: media/image8.png
+[image8]: media/image_8.png
 
-[image9]: media/image9.png
+[image9]: media/image_7.png
 
-[image10]: media/image10.png
+[image10]: media/image_9.png
 
-[image11]: media/image11.png
+[image11]: media/image_11.png
 
-[image12]: media/image12.png
+[image12]: media/image_12.png
 
-[image13]: media/image13.png
+[image13]: media/image_13.png
 
-[image14]: media/image14.png
+[image14]: media/image_14.png
 
-[image15]: media/image15.png
+[image15]: media/image_15.png
 
-[image16]: media/image16.png
+[image16]: media/image_16.png
 
-[image17]: media/image17.png
+[image17]: media/image_17.png
 
-[image18]: media/image18.png
+[image18]: media/image_18.png
 
-[image19]: media/image19.jpg
+[image19]: media/image_19.jpg
+
+[image20]: media/image_20.jpg
