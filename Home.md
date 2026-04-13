@@ -1,35 +1,35 @@
 Welcome to the code-factory-2026-backend wiki! 🚀
 
-## 📋 Documento de Análisis y Diseño del Sistema
+## Documento de Análisis y Diseño del Sistema
 
 Este wiki contiene la documentación completa del proyecto **PGLI (Plataforma de Gestión de Liquidez Individual)**, un sistema de gestión financiera personal con enfoque preventivo.
 
 ---
 
-## 🚀 Comienza aquí
+## Comienza aquí
 
-### ⚡ [Guía Rápida de Inicio](./GUIA-RAPIDA)
+### [Guía Rápida de Inicio](./GUIA-RAPIDA)
 Selecciona tu rol y descubre por dónde empezar en la documentación.
 
-### 📊 [Resumen Ejecutivo](./RESUMEN-EJECUTIVO)
+### [Resumen Ejecutivo](./RESUMEN-EJECUTIVO)
 Visión general, objetivos, arquitectura y estado del proyecto.
 
 ---
 
-## 📚 Módulos de Documentación
+## Módulos de Documentación
 
 El documento está dividido en los siguientes módulos:
 
-### 1️⃣ [Contexto y Objetivos](./1-Contexto-y-Objetivos)
+### [Contexto y Objetivos](./1-Contexto-y-Objetivos)
 Propósito del proyecto, perfiles de usuarios, necesidades, objetivos específicos, alcance y visión del producto.
 
-### 2️⃣ [Análisis del Problema](./2-Analisis-del-Problema)
+### [Análisis del Problema](./2-Analisis-del-Problema)
 Análisis sistémico de la situación problemática, modelo conceptual del dominio, diagramas de casos de uso y diagramas de procesos.
 
-### 3️⃣ [Requerimientos y Experiencia de Usuario](./3-Requerimientos-y-Experiencia-de-Usuario)
+### [Requerimientos y Experiencia de Usuario](./3-Requerimientos-y-Experiencia-de-Usuario)
 User story mapping, criterios de aceptación detallados, mockups y diseño gráfico aplicando UI/UX.
 
-### 4️⃣ [Diseño Técnico y Arquitectura](./4-Diseño-Técnico-y-Arquitectura)
+### [Diseño Técnico y Arquitectura](./4-Diseño-Técnico-y-Arquitectura)
 Arquitectura hexagonal, stack tecnológico, decisiones de diseño, diagramas de clases y estructura del proyecto.
 
 ---
