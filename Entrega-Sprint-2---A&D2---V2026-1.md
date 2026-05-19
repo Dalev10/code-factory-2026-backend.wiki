@@ -605,11 +605,7 @@ De esta forma, se logra transformar el sistema financiero personal del usuario d
 
 2. ## **Modelo conceptual (dominio)**
 
-   
-
-|  |
-| :---- |
-|                   
+                    
   ![][image2]  
 ***Image.2**.  El diagrama MER muestra la estructura de la base de datos del sistema, incluyendo entidades,                     atributos y relaciones necesarias para gestionar la información financiera de los usuarios.* |
 
@@ -641,7 +637,7 @@ A cada historia de usuario se le implementó su diagrama de procesos, hay alguno
 ***Image.5.**. El diagrama muestra el sub-proceso de inicio de sesión del usuario, incluyendo la validación de credenciales y las posibles respuestas del sistema en caso de éxito o error.*
 
 
-1.1. Registrarse  
+1.2. Registrarse  
 ![][image6]
 
 ***Image.6.** El diagrama muestra el proceso de registro de usuario, incluyendo el ingreso de datos, su validación y la confirmación o notificación de error por parte del sistema.*
@@ -2142,15 +2138,56 @@ Aplicado en prácticamente todos los modelos de dominio y DTOs. El caso más rep
 
 **Sin patrón**
 
-| // CreateBudgetService.java — sin patrón public Budget createBudget(CreateBudgetCommand cmd) {     userRepositoryPort.findById(cmd.userId())         .orElseThrow(() \-\> new RuntimeException(             "Usuario no encontrado"));     LocalDate first \= cmd.month().withDayOfMonth(1);     budgetRepositoryPort         .findByUserIdAndMonth(cmd.userId(), first)         .ifPresent(b \-\> { throw new RuntimeException(             "Ya existe un presupuesto"); });     // Constructor con 5 args: orden importa y es frágil     Budget budget \= new Budget(         UUID.randomUUID(),         cmd.userId(),         first,         cmd.totalIncome(),         cmd.expenseLimit()         // ¿createdAt? ¿en qué posición?     );     return budgetRepositoryPort.save(budget); } |
-| :---- |
+```java
+// CreateBudgetService.java — sin patrón
+public Budget createBudget(CreateBudgetCommand cmd) {
+    userRepositoryPort.findById(cmd.userId())
+        .orElseThrow(() -> new RuntimeException(
+            "Usuario no encontrado"));
+    LocalDate first = cmd.month().withDayOfMonth(1);
+    budgetRepositoryPort
+        .findByUserIdAndMonth(cmd.userId(), first)
+        .ifPresent(b -> { throw new RuntimeException(
+            "Ya existe un presupuesto"); });
+    // Constructor con 5 args: orden importa y es frágil
+    Budget budget = new Budget(
+        UUID.randomUUID(),
+        cmd.userId(),
+        first,
+        cmd.totalIncome(),
+        cmd.expenseLimit()
+        // ¿createdAt? ¿en qué posición?
+    );
+    return budgetRepositoryPort.save(budget);
+}
+```
 
  
 
 **Con patrón**
 
-| // CreateBudgetService.java — con Builder public Budget createBudget(CreateBudgetCommand cmd) {     userRepositoryPort.findById(cmd.userId())         .orElseThrow(() \-\> new RuntimeException(             "Usuario no encontrado"));     LocalDate first \= cmd.month().withDayOfMonth(1);     budgetRepositoryPort         .findByUserIdAndMonth(cmd.userId(), first)         .ifPresent(b \-\> { throw new RuntimeException(             "Ya existe un presupuesto"); });     // Cada campo nombrado explícitamente     Budget budget \= Budget.builder()         .id(UUID.randomUUID())         .userId(cmd.userId())         .month(first)         .totalIncome(cmd.totalIncome())         .expenseLimit(cmd.expenseLimit())         .build();     return budgetRepositoryPort.save(budget); } |
-| :---- |
+```java
+// CreateBudgetService.java — con Builder
+public Budget createBudget(CreateBudgetCommand cmd) {
+    userRepositoryPort.findById(cmd.userId())
+        .orElseThrow(() -> new RuntimeException(
+            "Usuario no encontrado"));
+    LocalDate first = cmd.month().withDayOfMonth(1);
+    budgetRepositoryPort
+        .findByUserIdAndMonth(cmd.userId(), first)
+        .ifPresent(b -> { throw new RuntimeException(
+            "Ya existe un presupuesto"); });
+    // Cada campo nombrado explícitamente
+    Budget budget = Budget.builder()
+        .id(UUID.randomUUID())
+        .userId(cmd.userId())
+        .month(first)
+        .totalIncome(cmd.totalIncome())
+        .expenseLimit(cmd.expenseLimit())
+        .build();
+    return budgetRepositoryPort.save(budget);
+}
+```
 
 **Análisis**
 
@@ -2167,15 +2204,66 @@ Implementado explícitamente en toda la capa de infraestructura. Los Persistence
 
 **Sin patrón**
 
-| // RegisterUserService.java — sin Adapter @Service @RequiredArgsConstructor public class RegisterUserService {     // El dominio conoce directamente JPA     private final JpaUserRepository jpaRepo;     private final PasswordEncoder encoder;     public UserEntity register(UserEntity entity) {         if (jpaRepo.existsByEmail(entity.getEmail()))             throw new RuntimeException("Email ya existe");         // Cifrado acoplado a BCrypt directamente         entity.setPassword(             encoder.encode(entity.getPassword()));         // El dominio devuelve entidad JPA, no modelo         return jpaRepo.save(entity);     } } |
-| :---- |
+```java
+// RegisterUserService.java — sin Adapter
+@Service
+@RequiredArgsConstructor
+public class RegisterUserService {
+    // El dominio conoce directamente JPA
+    private final JpaUserRepository jpaRepo;
+    private final PasswordEncoder encoder;
+    
+    public UserEntity register(UserEntity entity) {
+        if (jpaRepo.existsByEmail(entity.getEmail()))
+            throw new RuntimeException("Email ya existe");
+        // Cifrado acoplado a BCrypt directamente
+        entity.setPassword(
+            encoder.encode(entity.getPassword()));
+        // El dominio devuelve entidad JPA, no modelo
+        return jpaRepo.save(entity);
+    }
+}
+```
 
  
 
 **Con patrón**
 
-| // UserPersistenceAdapter.java — el Adapter @Component @RequiredArgsConstructor public class UserPersistenceAdapter         implements UserRepositoryPort {     private final JpaUserRepository jpaRepo;     private final UserMapper mapper;     @Override     public User save(User user) {         var entity \= mapper.toEntity(user);         var saved  \= jpaRepo.save(entity);         return mapper.toDomain(saved);     }     // RegisterUserService sólo ve UserRepositoryPort     // Nunca toca JPA ni UserEntity directamente } // RegisterUserService.java — usa el puerto @Service @RequiredArgsConstructor public class RegisterUserService         implements RegisterUserUseCase {     private final UserRepositoryPort repo;     private final PasswordEncoderPort enc;     public User register(User user) {         if (repo.existsByEmail(user.getEmail()))             throw new RuntimeException("Email ya existe");         user.setPassword(enc.encode(user.getPassword()));         return repo.save(user);     } } |
-| :---- |
+```java
+// UserPersistenceAdapter.java — el Adapter
+@Component
+@RequiredArgsConstructor
+public class UserPersistenceAdapter implements UserRepositoryPort {
+    private final JpaUserRepository jpaRepo;
+    private final UserMapper mapper;
+    
+    @Override
+    public User save(User user) {
+        var entity = mapper.toEntity(user);
+        var saved  = jpaRepo.save(entity);
+        return mapper.toDomain(saved);
+    }
+    // RegisterUserService sólo ve UserRepositoryPort
+    // Nunca toca JPA ni UserEntity directamente
+}
+```
+
+```java
+// RegisterUserService.java — usa el puerto
+@Service
+@RequiredArgsConstructor
+public class RegisterUserService implements RegisterUserUseCase {
+    private final UserRepositoryPort repo;
+    private final PasswordEncoderPort enc;
+    
+    public User register(User user) {
+        if (repo.existsByEmail(user.getEmail()))
+            throw new RuntimeException("Email ya existe");
+        user.setPassword(enc.encode(user.getPassword()));
+        return repo.save(user);
+    }
+}
+```
 
 **Análisis**
 
@@ -2192,15 +2280,91 @@ Presente de forma implícita en los servicios de validación de propiedad de pre
 
 **Sin patrón**
 
-| // UpdateBudgetService.java public Budget updateBudget(UpdateBudgetCommand cmd) {     // Paso 1: buscar (duplicado)     Budget b \= repo.findById(cmd.budgetId())         .orElseThrow(() \-\> new RuntimeException(             "Presupuesto no encontrado"));     // Paso 2: validar propiedad (duplicado)     if (\!b.getUserId().equals(cmd.userId()))         throw new RuntimeException("Sin permiso");     // Paso 3: lógica específica de UPDATE     ... } // DeleteBudgetService.java — mismos pasos 1 y 2 public void deleteBudget(DeleteBudgetCommand cmd) {     Budget b \= repo.findById(cmd.id())         .orElseThrow(() \-\> new RuntimeException(             "Presupuesto no encontrado"));     if (\!b.getUserId().equals(cmd.userId()))         throw new RuntimeException("Sin permiso");     // Paso 3: lógica específica de DELETE     repo.deleteById(cmd.id()); } |
-| :---- |
+```java
+// UpdateBudgetService.java
+public Budget updateBudget(UpdateBudgetCommand cmd) {
+    // Paso 1: buscar (duplicado)
+    Budget b = repo.findById(cmd.budgetId())
+        .orElseThrow(() -> new RuntimeException(
+            "Presupuesto no encontrado"));
+    // Paso 2: validar propiedad (duplicado)
+    if (!b.getUserId().equals(cmd.userId()))
+        throw new RuntimeException("Sin permiso");
+    // Paso 3: lógica específica de UPDATE
+    ...
+}
+```
+
+```java
+// DeleteBudgetService.java — mismos pasos 1 y 2
+public void deleteBudget(DeleteBudgetCommand cmd) {
+    Budget b = repo.findById(cmd.id())
+        .orElseThrow(() -> new RuntimeException(
+            "Presupuesto no encontrado"));
+    if (!b.getUserId().equals(cmd.userId()))
+        throw new RuntimeException("Sin permiso");
+    // Paso 3: lógica específica de DELETE
+    repo.deleteById(cmd.id());
+}
+```
 
  
 
 **Con patrón**
 
-| // BudgetOperationTemplate.java — clase abstracta public abstract class BudgetOperationTemplate\<C, R\> {     protected final BudgetRepositoryPort repo;     public final R execute(C command) {         // Paso 1: invariable — buscar         Budget budget \= findBudget(getBudgetId(command));         // Paso 2: invariable — validar propiedad         validateOwnership(budget, getUserId(command));         // Paso 3: variable — delegar a subclase         return doExecute(budget, command);     }     private Budget findBudget(UUID id) {         return repo.findById(id).orElseThrow(             () \-\> new RuntimeException(                 "Presupuesto no encontrado"));     }     private void validateOwnership(Budget b, UUID uid) {         if (\!b.getUserId().equals(uid))             throw new RuntimeException("Sin permiso");     }     protected abstract UUID getBudgetId(C command);     protected abstract UUID getUserId(C command);     protected abstract R doExecute(Budget b, C command); } // DeleteBudgetService.java — solo el paso variable public class DeleteBudgetService     extends BudgetOperationTemplate\<DeleteBudgetCommand, Void\> {     @Override protected UUID getBudgetId(DeleteBudgetCommand c) { return c.id(); }     @Override protected UUID getUserId(DeleteBudgetCommand c) { return c.userId(); }     @Override     protected Void doExecute(Budget b, DeleteBudgetCommand c) {         repo.deleteById(c.id());         return null;     } } |
-| :---- |
+```java
+// BudgetOperationTemplate.java — clase abstracta
+public abstract class BudgetOperationTemplate<C, R> {
+    protected final BudgetRepositoryPort repo;
+    
+    public final R execute(C command) {
+        // Paso 1: invariable — buscar
+        Budget budget = findBudget(getBudgetId(command));
+        // Paso 2: invariable — validar propiedad
+        validateOwnership(budget, getUserId(command));
+        // Paso 3: variable — delegar a subclase
+        return doExecute(budget, command);
+    }
+    
+    private Budget findBudget(UUID id) {
+        return repo.findById(id).orElseThrow(
+            () -> new RuntimeException(
+                "Presupuesto no encontrado"));
+    }
+    
+    private void validateOwnership(Budget b, UUID uid) {
+        if (!b.getUserId().equals(uid))
+            throw new RuntimeException("Sin permiso");
+    }
+    
+    protected abstract UUID getBudgetId(C command);
+    protected abstract UUID getUserId(C command);
+    protected abstract R doExecute(Budget b, C command);
+}
+```
+
+```java
+// DeleteBudgetService.java — solo el paso variable
+public class DeleteBudgetService 
+    extends BudgetOperationTemplate<DeleteBudgetCommand, Void> {
+    
+    @Override
+    protected UUID getBudgetId(DeleteBudgetCommand c) {
+        return c.id();
+    }
+    
+    @Override
+    protected UUID getUserId(DeleteBudgetCommand c) {
+        return c.userId();
+    }
+    
+    @Override
+    protected Void doExecute(Budget b, DeleteBudgetCommand c) {
+        repo.deleteById(c.id());
+        return null;
+    }
+}
+```
 
 **Análisis**
 
