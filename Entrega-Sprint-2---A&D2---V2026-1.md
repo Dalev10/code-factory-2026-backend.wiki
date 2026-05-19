@@ -691,7 +691,7 @@ A cada historia de usuario se le implementó su diagrama de procesos, hay alguno
 ***Image.15.** El proceso inicia cuando el usuario accede a las opciones de accesibilidad de la aplicación. Posteriormente, el usuario decide si desea aumentar o disminuir el tamaño del texto. Según la opción seleccionada, el sistema incrementa o reduce el tamaño de la letra y actualiza la interfaz de usuario. Finalmente, el sistema conserva la configuración visual aplicada, guarda la preferencia de accesibilidad y el proceso termina con la configuración correctamente aplicada.*
 
 
-Link de BPMN (Word): [https://docs.google.com/document/d/1orwHoAggYt9\_KA44YmrRZbshIrK3uyk-YLl7QSAOz-g/edit?usp=sharing](https://docs.google.com/document/d/1orwHoAggYt9_KA44YmrRZbshIrK3uyk-YLl7QSAOz-g/edit?usp=sharing) 
+Link de BPMN (Word): [https://docs.google.com/document/d/14ut0lPSZi9rNfAg4nwnBJYvBcwDYtBSH/edit?usp=sharing&ouid=117142189639286414663&rtpof=true&sd=true](https://docs.google.com/document/d/14ut0lPSZi9rNfAg4nwnBJYvBcwDYtBSH/edit?usp=sharing&ouid=117142189639286414663&rtpof=true&sd=true) 
 
 # 
 
