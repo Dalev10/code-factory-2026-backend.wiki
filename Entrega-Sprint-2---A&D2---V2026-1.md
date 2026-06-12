@@ -2406,39 +2406,39 @@ public class DeleteBudgetService
 
 ### **Antipatrones evitados**
 
-### **Antipatrón 1: "God Object" (Objeto Dios) / "Fat Controller" (Controlador Obeso)**
+#### **Antipatrón 1: "God Object" (Objeto Dios) / "Fat Controller" (Controlador Obeso)**
 
-* ### **¿Qué es?** Consiste en tener una única clase o controlador que concentra demasiada responsabilidad: maneja peticiones HTTP, realiza validaciones de negocio complejas, y se comunica directamente con la base de datos.
+* **¿Qué es?** Consiste en tener una única clase o controlador que concentra demasiada responsabilidad: maneja peticiones HTTP, realiza validaciones de negocio complejas, y se comunica directamente con la base de datos.
 
-* ### **Cómo se evitó:** El proyecto implementó de forma muy rigurosa la Arquitectura Hexagonal (Puertos y Adaptadores). Se puede observar una clara separación de responsabilidades:
+* **Cómo se evitó:** El proyecto implementó de forma muy rigurosa la Arquitectura Hexagonal (Puertos y Adaptadores). Se puede observar una clara separación de responsabilidades:
 
-  * ### Los controladores (BudgetController) son muy delgados; solo reciben la petición HTTP, instancian un "Command" y delegan la ejecución.
+  * Los controladores (BudgetController) son muy delgados; solo reciben la petición HTTP, instancian un "Command" y delegan la ejecución.
 
-  * ### La lógica de negocio vive en casos de uso específicos (ej. DeleteBudgetService, GetBudgetProgressUseCase), respetando el Principio de Responsabilidad Única (SRP).
+  * La lógica de negocio vive en casos de uso específicos (ej. DeleteBudgetService, GetBudgetProgressUseCase), respetando el Principio de Responsabilidad Única (SRP).
 
-### **Antipatrón 2: "Entity Exposing" (Fuga de Entidades) o "Leaky Abstraction"**
+#### **Antipatrón 2: "Entity Exposing" (Fuga de Entidades) o "Leaky Abstraction"**
 
-* ### **¿Qué es?** Ocurre cuando se envían las entidades de la base de datos (anotadas con @Entity) directamente como respuesta en los endpoints REST. Esto acopla fuertemente la base de datos con el frontend y puede exponer datos sensibles.
+* **¿Qué es?** Ocurre cuando se envían las entidades de la base de datos (anotadas con @Entity) directamente como respuesta en los endpoints REST. Esto acopla fuertemente la base de datos con el frontend y puede exponer datos sensibles.
 
-* ### **Cómo se evitó:** El proyecto utiliza consistentemente el patrón DTO (Data Transfer Object) y Mappers (BudgetMapper, BudgetAllocationMapper). Por ejemplo, en lugar de devolver un BudgetEntity, la API construye y retorna objetos específicos para la vista, como BudgetSummaryResponse o BudgetProgressResponse. El dominio y la persistencia están completamente aislados del exterior.
+* **Cómo se evitó:** El proyecto utiliza consistentemente el patrón DTO (Data Transfer Object) y Mappers (BudgetMapper, BudgetAllocationMapper). Por ejemplo, en lugar de devolver un BudgetEntity, la API construye y retorna objetos específicos para la vista, como BudgetSummaryResponse o BudgetProgressResponse. El dominio y la persistencia están completamente aislados del exterior.
 
-### **Antipatrón 3: "Spaghetti Code" (Código Espagueti)**
+#### **Antipatrón 3: "Spaghetti Code" (Código Espagueti)**
 
-* ### **¿Qué es?** Un flujo de ejecución enredado, difícil de seguir, sin una estructura de capas clara, donde un servicio llama a otro servicio que a su vez llama a un repositorio y luego vuelve a otro servicio de forma caótica.
+* **¿Qué es?** Un flujo de ejecución enredado, difícil de seguir, sin una estructura de capas clara, donde un servicio llama a otro servicio que a su vez llama a un repositorio y luego vuelve a otro servicio de forma caótica.
 
-* ### **Cómo se evitó:** Al emplear una arquitectura basada en Casos de Uso (Use Cases) y Puertos (Ports), el flujo de dependencias es estrictamente unidireccional y predecible: Adapter In (Web) \-\> Application Port (Use Case) \-\> Domain \-\> Adapter Out (Persistence). Esta Inversión de Dependencias evita que el código se enrede.
+* **Cómo se evitó:** Al emplear una arquitectura basada en Casos de Uso (Use Cases) y Puertos (Ports), el flujo de dependencias es estrictamente unidireccional y predecible: Adapter In (Web) \-\> Application Port (Use Case) \-\> Domain \-\> Adapter Out (Persistence). Esta Inversión de Dependencias evita que el código se enrede.
 
-### **Antipatrón 4: "Magic Numbers / Magic Strings" (Números o Cadenas Mágicas)**
+#### **Antipatrón 4: "Magic Numbers / Magic Strings" (Números o Cadenas Mágicas)**
 
-* ### **¿Qué es?** Escribir letras de texto o números directamente en la lógica del código (ej. if (status \== 1\) o new BigDecimal("0")), lo cual hace que el código sea difícil de mantener y propenso a errores tipográficos.
+* **¿Qué es?** Escribir letras de texto o números directamente en la lógica del código (ej. if (status \== 1\) o new BigDecimal("0")), lo cual hace que el código sea difícil de mantener y propenso a errores tipográficos.
 
-* ### **Cómo se evitó:** En el código observado se utilizan constantes provistas por el lenguaje (como BigDecimal.ZERO en lugar de instanciar un cero manual) y se hace uso de validaciones semánticas con anotaciones (como @Positive(message \= "El valor debe ser mayor a 0")), delegando los mensajes y las reglas a mecanismos formales de validación (Jakarta Validation) en lugar de usar cadenas mágicas en condicionales if.
+* **Cómo se evitó:** En el código observado se utilizan constantes provistas por el lenguaje (como BigDecimal.ZERO en lugar de instanciar un cero manual) y se hace uso de validaciones semánticas con anotaciones (como @Positive(message \= "El valor debe ser mayor a 0")), delegando los mensajes y las reglas a mecanismos formales de validación (Jakarta Validation) en lugar de usar cadenas mágicas en condicionales if.
 
-### **Antipatrón 5: "Shotgun Surgery" (Cirugía de Escopeta)**
+#### **Antipatrón 5: "Shotgun Surgery" (Cirugía de Escopeta)**
 
-* ### **¿Qué es?** Un problema de diseño donde hacer un pequeño cambio conceptual (como agregar un nuevo campo al presupuesto) requiere ir a modificar docenas de archivos dispersos por todo el proyecto.
+* **¿Qué es?** Un problema de diseño donde hacer un pequeño cambio conceptual (como agregar un nuevo campo al presupuesto) requiere ir a modificar docenas de archivos dispersos por todo el proyecto.
 
-* ### **Cómo se evitó:** Gracias al uso del patrón Command (DeleteBudgetCommand, CreateBudgetCommand), los parámetros que viajan entre capas están encapsulados en un solo objeto. Si mañana se requiere un nuevo parámetro para eliminar o actualizar un presupuesto, solo se añade al Command y el cambio se propaga de manera limpia sin tener que alterar las firmas de decenas de interfaces a lo largo de las capas.
+* **Cómo se evitó:** Gracias al uso del patrón Command (DeleteBudgetCommand, CreateBudgetCommand), los parámetros que viajan entre capas están encapsulados en un solo objeto. Si mañana se requiere un nuevo parámetro para eliminar o actualizar un presupuesto, solo se añade al Command y el cambio se propaga de manera limpia sin tener que alterar las firmas de decenas de interfaces a lo largo de las capas.
 
 ### **Evidencia de Antipatrones y Errores de Diseño Corregidos**
 
